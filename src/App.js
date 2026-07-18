@@ -1,24 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import "./style/App.css"
+import theme from "./themes/theme"
+import { GlobalStyles } from "@mui/material";
+
+import { ThemeProvider } from "@mui/material/styles";
+import AuthPage from "./pages/AuthPage";
+import HomePage from "./pages/HomePage";
+import {useState} from "react";
+
 
 function App() {
+    const [page, setPage] = useState('home');
+
+    const navigate = (pageName) => {
+        setPage(pageName);
+    }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <ThemeProvider theme={theme}>
+          < div className="App">
+              <GlobalStyles
+                  styles={(theme) => ({
+                      ":root": {
+                          "--primary": theme.palette.primary.main,
+                          "--primary-light": theme.palette.primary.light,
+                          "--text": theme.palette.text.primary,
+                          "--text-secondary": theme.palette.text.secondary,
+                          "--text-link": theme.palette.info.main,
+                      },
+                  })}
+              />
+              {page === 'home' && (
+                  <HomePage navigate={navigate}/>
+              )}
+              {page === 'auth' && (
+                  <AuthPage navigate={navigate}/>
+              )}
+          </div>
+      </ThemeProvider>
   );
 }
 

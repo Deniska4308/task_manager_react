@@ -1,0 +1,43 @@
+.taskItem {
+    padding: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 150px;
+    background-color: rgb(63 81 181 / 0.4);
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.taskItem p {
+    height: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    max-height: 88px;
+}
+
+.taskItem h3 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.taskAction {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    height: 20px;
+}
+
+.taskItemFooter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-height: 30px;
+}
+
+.taskItemFooter span {
+    font-size: 12px;
+}

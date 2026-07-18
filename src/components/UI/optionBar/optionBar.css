@@ -1,0 +1,30 @@
+.optionBar {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+}
+
+.option {
+    cursor: pointer;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: 5px;
+    border-radius: 15px;
+    transition: .1s;
+}
+
+.option:hover {
+    background-color: rgb(103 58 183 / 0.4);
+    backdrop-filter: blur(25px);
+    scale: 1.02;
+}
+
+.optionName {
+    font-size: 25px;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+}
+

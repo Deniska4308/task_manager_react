@@ -1,0 +1,39 @@
+.userItem {
+    display: flex;
+    margin: 10px;
+    border: 1px solid #ccc;
+    padding: 2px;
+    border-radius: 8px;
+}
+
+.userItem div h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 17px;
+}
+
+.userListNav {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px;
+}
+
+.userInfo {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    padding-top: 0;
+
+}
+
+.userInfo code {
+    margin-top: 5px;
+}
+
+.userList {
+    width: 257px;
+    display: flex;
+    flex-direction: column;
+}

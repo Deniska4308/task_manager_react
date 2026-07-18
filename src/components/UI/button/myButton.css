@@ -1,0 +1,13 @@
+.myButton {
+    background: transparent;
+    color: lightgreen;
+    border: lightgreen solid 1px;
+    padding: 5px 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.myButton:hover {
+    background: rgb(144 238 144 / 0.47);
+    color: lightgreen;
+}

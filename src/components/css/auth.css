@@ -1,0 +1,28 @@
+.auth form{
+    display: flex;
+    flex-direction: column;
+    margin-top: 17px;
+}
+
+.auth{
+    background-color: var(--primary-light);
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    padding: 30px 45px;
+    border-radius: 25px;
+}
+
+
+.link {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.link:hover {
+    color: var(--text-link);
+}
+
+.infoFooter span {
+    margin-left: 10px;
+}

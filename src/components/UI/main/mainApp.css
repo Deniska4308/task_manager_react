@@ -4,4 +4,6 @@
     display: flex;
     padding: 30px;
     flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
 }

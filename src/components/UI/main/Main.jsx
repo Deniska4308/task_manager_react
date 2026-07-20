@@ -28,6 +28,10 @@ const Main = () => {
         fetchData();
     }, [skip, limit]);
 
+    const addTask = (newTask) => {
+        setTasks([...tasks, newTask]);
+    }
+
     const deleteTask = async (task) => {
         try {
             const response = await fetch(`http://localhost:8000/me/task?eid=${task.id}`, {
@@ -49,7 +53,7 @@ const Main = () => {
 
     return (
         <div className="mainApp">
-            <TaskForm />
+            <TaskForm addTask={addTask} />
             <TaskGrid remove={deleteTask} tasks={tasks} />
         </div>
     );

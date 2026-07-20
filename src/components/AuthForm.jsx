@@ -33,7 +33,6 @@ const AuthForm = ({register, navigate}) => {
             username: formData.username,
             password: formData.password,
         };
-        console.log(body);
         try {
             if(isRegister && formData.password !== formData.confirmPassword) {
                 throw new Error("Паролі не співпадають");

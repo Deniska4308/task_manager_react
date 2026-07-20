@@ -1,4 +1,4 @@
-import TaskItem from "../taskItem/TaskItem";
+import TaskItem from "./taskItem/TaskItem";
 import './taskGrid.css'
 
 const TaskGrid = ({remove, tasks}) => {

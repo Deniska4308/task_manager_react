@@ -2,12 +2,45 @@ import React from 'react';
 import Input from '@mui/material/Input';
 import MyButton from "../button/MyButton";
 
-const TaskForm = () => {
+const TaskForm = ({addTask}) => {
     const [task, setTask] = React.useState({
         title: "",
         description: "",
         category: ""
     });
+
+    const postTask = async (e) => {
+        e.preventDefault();
+        const data = {
+            title: task.title,
+            description: task.description === "" ? null : task.description,
+            category: task.category === "" ? null : task.category,
+        }
+        try {
+            const response = await fetch("http://localhost:8000/me/task", {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                },
+                body: JSON.stringify(data)
+            })
+            const responseData = await response.json();
+            if(!response.ok) {
+                throw new Error(responseData.detail || "Something went wrong");
+            }
+            console.log("Successful post task: ", responseData);
+            setTask({
+                title: "",
+                description: "",
+                category: ""
+            })
+            addTask(responseData);
+        }catch(error) {
+            console.log(error);
+        }
+    }
 
     return (
         <form>
@@ -31,7 +64,7 @@ const TaskForm = () => {
                 value={task.category}
                 onChange={(e) => setTask({ ...task, category: e.target.value })}
             />
-            <MyButton >Create Task</MyButton>
+            <MyButton onClick={postTask}>Create Task</MyButton>
         </form>
     );
 };

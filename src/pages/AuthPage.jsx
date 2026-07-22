@@ -6,7 +6,6 @@ const AuthPage = ({navigate}) => {
     return (
         <div className="AuthPage">
             <AuthForm navigate={navigate}/>
-
         </div>
     );
 };

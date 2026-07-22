@@ -1,12 +1,18 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import './mainApp.css'
 import TaskGrid from "../taskGrid/TaskGrid";
 import TaskForm from "../postTask/TaskForm";
+import MySelect from "../select/MySelect";
+
+import Input from '@mui/material/Input';
 
 const Main = () => {
     const [tasks, setTasks] = useState([]);
     const [skip, setSkip] = useState(0);
     const [limit, setLimit] = useState(10);
+
+    const [selectedSort, setSelectedSort] = useState("");
+    const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
         async function fetchData() {
@@ -27,6 +33,18 @@ const Main = () => {
         }
         fetchData();
     }, [skip, limit]);
+
+    const sortedPosts = useMemo(() => {
+        console.log("сортування зпрацювало");
+        if(selectedSort) {
+            return [...tasks].sort((a, b) => a[selectedSort].localeCompare(b[selectedSort]));
+        }
+        return tasks;
+    }, [tasks, selectedSort]);
+
+    const sortedAndSearchedPosts = useMemo(() => {
+        return sortedPosts.filter(post => post.title.toLocaleLowerCase().includes(searchQuery))
+    }, [searchQuery, sortedPosts]);
 
     const addTask = (newTask) => {
         setTasks([...tasks, newTask]);
@@ -50,11 +68,29 @@ const Main = () => {
 
     }
 
+    const sortPost = (sort) => {
+        setSelectedSort(sort);
+    }
 
     return (
         <div className="mainApp">
             <TaskForm addTask={addTask} />
-            <TaskGrid remove={deleteTask} tasks={tasks} />
+            <Input
+                placeholder="Пошук"
+                value={searchQuery}
+                onChange={event => setSearchQuery(event.target.value)}
+            />
+            <MySelect
+                options={[
+                    {name: "По назві", value: "title"},
+                    {name: "По опису", value: "description"},
+                ]}
+                label={"Сортувати за.."}
+                value={selectedSort}
+                onChange={sortPost}
+
+            />
+            <TaskGrid remove={deleteTask} tasks={sortedAndSearchedPosts} />
         </div>
     );
 };

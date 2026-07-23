@@ -7,7 +7,7 @@ import Select from '@mui/material/Select';
 
 const MySelect = ({options, label, onChange, value}) => {
     return (
-        <FormControl variant="standard" fullWidth>
+        <FormControl variant="standard" sx={{minWidth: '150px'}}>
             <InputLabel>{label}</InputLabel>
             <Select
                 id="demo-simple-select"
@@ -15,7 +15,6 @@ const MySelect = ({options, label, onChange, value}) => {
                 value={value}
                 onChange={event => onChange(event.target.value)}
             >
-                <MenuItem disabled value={10}>Сортувати по..</MenuItem>
                 {options.map(option =>
                     <MenuItem key={option.value} value={option.value}>{option.name}</MenuItem>
                 )}

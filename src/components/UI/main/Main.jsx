@@ -37,8 +37,19 @@ const Main = () => {
     const sortedPosts = useMemo(() => {
         console.log("сортування зпрацювало");
         if(selectedSort) {
+            if (selectedSort === "new_first") {
+                return [...tasks].sort((a, b) => Date.parse(b['created_at']) - Date.parse(a['created_at']));
+            }
+            if (selectedSort === "old_first") {
+                return [...tasks].sort((a, b) => Date.parse(a['created_at']) - Date.parse(b['created_at']));
+            }
+            if (selectedSort === "titleZ_A") {
+                return [...tasks].sort((a, b) => b['title'].localeCompare(a['title']));
+            }
+
             return [...tasks].sort((a, b) => a[selectedSort].localeCompare(b[selectedSort]));
         }
+
         return tasks;
     }, [tasks, selectedSort]);
 
@@ -74,22 +85,28 @@ const Main = () => {
 
     return (
         <div className="mainApp">
-            <TaskForm addTask={addTask} />
-            <Input
-                placeholder="Пошук"
-                value={searchQuery}
-                onChange={event => setSearchQuery(event.target.value)}
-            />
-            <MySelect
-                options={[
-                    {name: "По назві", value: "title"},
-                    {name: "По опису", value: "description"},
-                ]}
-                label={"Сортувати за.."}
-                value={selectedSort}
-                onChange={sortPost}
+            <div className="panel">
+                <TaskForm addTask={addTask} style={{maxWidth: '50%'}}/>
+            </div>
+            <div style={{display: 'flex', justifyContent: 'space-between', margin: '10px 0'}}>
+                <MySelect
+                    options={[
+                        {name: "Назві (A-Z)", value: "title"},
+                        {name: "Назві (A-Z)", value: "titleZ_A"},
+                        {name: "Даті (нове)", value: "new_first"},
+                        {name: "Даті (старе)", value: "old_first"},
+                    ]}
+                    label={"Сортувати по.."}
+                    value={selectedSort}
+                    onChange={sortPost}
 
-            />
+                />
+                <Input
+                    placeholder="Пошук"
+                    value={searchQuery}
+                    onChange={event => setSearchQuery(event.target.value)}
+                />
+            </div>
             <TaskGrid remove={deleteTask} tasks={sortedAndSearchedPosts} />
         </div>
     );

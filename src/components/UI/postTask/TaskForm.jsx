@@ -2,7 +2,7 @@ import React from 'react';
 import Input from '@mui/material/Input';
 import MyButton from "../button/MyButton";
 
-const TaskForm = ({addTask}) => {
+const TaskForm = ({addTask, style}) => {
     const [task, setTask] = React.useState({
         title: "",
         description: "",
@@ -43,7 +43,7 @@ const TaskForm = ({addTask}) => {
     }
 
     return (
-        <form>
+        <form style={style}>
             <h4>Post Task</h4>
             <Input
                 required

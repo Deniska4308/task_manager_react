@@ -1,11 +1,12 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import './css/homePage.css'
 import '../components/UI/optionBar/optionBar.css'
 import UserCard from "../components/UI/userCard/UserCard";
 import OptionBar from "../components/UI/optionBar/OptionBar";
-import Main from "../components/UI/main/Main";
+import MyTasks from "../components/UI/myTasks/MyTasks";
 
 const HomePage = ({navigate}) => {
+    const [homeNavigate, setHomeNavigate] = useState('myTasks');
 
 
     useEffect(() => {
@@ -23,8 +24,6 @@ const HomePage = ({navigate}) => {
         }catch (error) {
             console.log(error)
         }
-
-
     }
 
 
@@ -34,7 +33,10 @@ const HomePage = ({navigate}) => {
                 <UserCard />
                 <OptionBar />
             </div>
-            <Main />
+            {homeNavigate === 'myTasks' && (
+                <MyTasks/>
+            )}
+
         </div>
     );
 };

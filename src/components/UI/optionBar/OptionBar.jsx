@@ -12,6 +12,14 @@ const OptionBar = () => {
                     Task
                 </div>
             </div>
+            <div className={"option"}>
+                <div className={"optionIcon"}>
+                    <TaskAltIcon sx={{height: "45px", width: "45px", color: "#1F1B24"}} />
+                </div>
+                <div className={"optionName"}>
+                    Task
+                </div>
+            </div>
         </div>
     );
 };

@@ -1,12 +1,12 @@
 import React, {useEffect, useMemo, useState} from 'react';
-import './mainApp.css'
+import './myTasks.css'
 import TaskGrid from "../taskGrid/TaskGrid";
 import TaskForm from "../postTask/TaskForm";
 import MySelect from "../select/MySelect";
 
 import Input from '@mui/material/Input';
 
-const Main = () => {
+const MyTasks = () => {
     const [tasks, setTasks] = useState([]);
     const [skip, setSkip] = useState(0);
     const [limit, setLimit] = useState(10);
@@ -112,4 +112,4 @@ const Main = () => {
     );
 };
 
-export default Main;
+export default MyTasks;

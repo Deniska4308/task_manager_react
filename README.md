@@ -1,70 +1,73 @@
-# Getting Started with Create React App
+# Task Manager – React Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Frontend of the fullstack project "Task Manager".**
+The backend is [Task_Manager_API](https://github.com/Deniska4308/Task_Manager_API) (FastAPI).
 
-## Available Scripts
+Web interface for managing personal tasks: register, log in, create and delete your own tasks, see your profile. Built as a practice project to learn React.
 
-In the project directory, you can run:
+> 🇩🇪 **Kurzfassung:** Web-Oberfläche zur Verwaltung persönlicher Aufgaben (React, Material UI). Frontend des Fullstack-Projekts „Task Manager“ – das Backend (FastAPI) liegt im Repository [Task_Manager_API](https://github.com/Deniska4308/Task_Manager_API). Übungsprojekt. Deutsche Version: [weiter unten](#deutsch).
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **React 19** (Create React App)
+- **Material UI** (`@mui/material`, icons)
+- `fetch` with `credentials: "include"` for cookie-based JWT authentication against the API
 
-### `npm test`
+## Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Registration and login form (JWT is stored by the API as a cookie)
+- Home page with a user card (name, role, default avatar)
+- "My tasks": list loaded from the API with `skip`/`limit`, create a new task (title, description, category), delete a task
+- Sorting (by title or date) and text search over the loaded tasks, done in the browser
+- List of registered users
 
-### `npm run build`
+## Run locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You need the backend running first: see [Task_Manager_API](https://github.com/Deniska4308/Task_Manager_API) (`uvicorn main:app --reload`, port 8000).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/Deniska4308/task_manager_react.git
+cd task_manager_react
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+npm install
+npm start
+```
 
-### `npm run eject`
+The app opens at <http://localhost:3000>.
+The API address (`http://localhost:8000`) is currently hardcoded in the components; the API allows this origin through CORS.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Project structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+  pages/        AuthPage, HomePage
+  components/   AuthForm, UserList, UI components (task grid, forms, user card, buttons)
+  themes/       Material UI theme
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Known limitations (practice project)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- The API URL is hardcoded (no environment configuration yet).
+- Editing a task and filtering by status or category are available in the API, but not yet in the interface.
+- The interface texts are currently in Ukrainian only.
+- No automated tests for the application components yet.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deutsch
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Task Manager – React-Frontend
 
-### Code Splitting
+**Frontend des Fullstack-Projekts „Task Manager“.** Das Backend ist [Task_Manager_API](https://github.com/Deniska4308/Task_Manager_API) (FastAPI).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Web-Oberfläche zur Verwaltung persönlicher Aufgaben: Registrieren, Anmelden, eigene Aufgaben anlegen und löschen, Profil ansehen. Übungsprojekt, um React zu lernen.
 
-### Analyzing the Bundle Size
+**Technologien:** React 19 (Create React App), Material UI, `fetch` mit Cookies für die JWT-Authentifizierung.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Funktionen:** Registrierung und Login, Startseite mit Benutzerkarte (Name, Rolle, Standard-Avatar), „Meine Aufgaben“ (laden, anlegen, löschen), Sortieren (nach Titel oder Datum) und Textsuche im Browser, Liste der registrierten Benutzer.
 
-### Making a Progressive Web App
+**Starten:** zuerst das Backend starten (Port 8000), dann `npm install` und `npm start` – die App läuft unter <http://localhost:3000>.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Bekannte Einschränkungen:** Die API-Adresse ist im Code fest eingetragen, Bearbeiten und Filtern von Aufgaben sind in der API vorhanden, aber noch nicht in der Oberfläche, die Texte der Oberfläche sind bisher nur auf Ukrainisch, bisher keine automatisierten Tests für die Komponenten.
